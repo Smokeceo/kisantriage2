@@ -136,7 +136,6 @@ As required by hackathon guidelines, here is the complete list of third-party li
 ## Team
 
 - **Member 1:** `Harshvardhan Parekar` — `https://www.linkedin.com/in/harshvardhan-parekar-mit/`
-- **Member 2:** `<Name>` — ``
-- **Member 3:** `<Name>` — ``
-- **Member 4:** `<Name>` — ``
-*(Update with your team members and LinkedIn URLs before submitting Round 1.)*
+- **Member 2:** `Aryan Basireddy` — `https://www.linkedin.com/in/aryan-basireddy-52b031381/`
+- **Member 3:** `Sathvik Genikala` — `https://www.linkedin.com/in/sathvik-genikala-79b566376?utm_source=share_via&utm_content=profile&utm_medium=member_android`
+- **Member 4:** `Uday Ranganath` — `https://www.linkedin.com/in/uday-ranganath-0698a1352/`
