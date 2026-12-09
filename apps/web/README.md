@@ -1,0 +1,9 @@
+# KisanTriage web prototype
+
+React + TypeScript + Vite demo. `npm install && npm run dev -- --port 8000`. Build with `npm run build`. The app defaults to mock mode; `?demo=1` opens the presenter event log. Dev settings include a slow mock response. This is not production or a clinical tool.
+
+## Test evidence
+`test_ui.py` uses Python Playwright and Chromium. Screenshots and a captured upload console log are in `screenshots/`. `screenshots.zip` bundles them. On the test image, compression took 56–70ms; normal mock response took 951ms; slow mock timed out at 11s and 24.9s after one retry, with questions shown while waiting. Mock timing cannot establish network or server latency. A production-build browser test successfully loaded welcome and home after service-worker installation and simulated disconnection. No lighthouse or accessibility audit has been completed.
+
+## Limitations
+The workspace did not include the specified React Bits source files or the claimed photo/model API. The locally present backend exposes a different experimental state machine and has no photo endpoint. Frontend scan uses scripted mock events, not real inference; VITE_MOCK=false is experimental and not integrated with session creation. No real model, real advisory, expert referral, voice recording, audio, full translation, verified scheme eligibility, pricing, crop risk, cost pack, dose calculator, or actual claim reminders is implemented. Crop illustrations and hero artwork are illustrative rather than diagnostic reference images. UI navigation is local, not driven by backend session states. Only a subset of interface strings is translated and none has been reviewed. Neither required Lighthouse scores nor a full voice-only flow is claimed. On live weather fetch failure, weather is unavailable rather than fabricated. Weather is for approximate coordinates, not a precise farm or IMD advisory.

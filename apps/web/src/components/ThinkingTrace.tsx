@@ -1,0 +1,1 @@
+export function ThinkingTrace({busy,elapsed}:{busy:boolean;elapsed:number}){return <div className="trace" role="status"><span className={busy?'spin':''}>◌</span> {busy?'Analysing photo':'Analysis finished'} · {elapsed}s {busy&&elapsed>=8&&<p>Taking longer than usual. You can answer questions meanwhile.</p>}</div>}
