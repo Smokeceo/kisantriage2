@@ -1,3 +1,4 @@
+import {saveScan} from './lib/session';
 import {Account} from './components/Account';
 import {FarmPlanner} from './components/FarmPlanner';
 import {Intelligence,Boundary,languages,requestAssessment,getAccessToken,setAccessToken} from './components/Intelligence';
@@ -15,13 +16,13 @@ function App(){const{t,i18n}=useTranslation();const tr=(x:string)=>word(i18n.lan
  async function analyzeScan(final=false){
  const current=++run.current;scanAbort.current?.abort();const controller=new AbortController();scanAbort.current=controller;
  const token=scanToken.trim()||getAccessToken();setAssessmentError('');setAssessment('');s.setResult(null);
- if(!token){setAssessmentError('Enter your private AI access token to analyze this crop.');return;}
+ if(!token){setAssessmentError('Sign in under Market & Plan or enter your private beta token.');return;}
  setAccessToken(token);s.setBusy(true);setElapsed(0);clearInterval(timer.current);timer.current=window.setInterval(()=>setElapsed(x=>x+1),1000);
- try{const text=await requestAssessment({crop:s.crop,growth:s.growth,answers:final?answers:{},blob:scanBlob.current,language:i18n.language,token,signal:controller.signal});if(run.current===current){setAssessment(text);if(final)s.setStage('result');}}
+ try{const text=await requestAssessment({crop:s.crop,growth:s.growth,answers:final?answers:{},blob:scanBlob.current,language:i18n.language,token,signal:controller.signal});if(run.current===current){setAssessment(text);if(final){s.setStage('result');void saveScan(s.crop,s.growth,answers,text,i18n.language).catch(e=>notify(String(e)));}}}
  catch(err){if(run.current===current)setAssessmentError(String(err));}
  finally{if(run.current===current){s.setBusy(false);clearInterval(timer.current);}}
  }
- async function handlePhoto(e:React.ChangeEvent<HTMLInputElement>){const f=e.target.files?.[0];e.target.value='';if(!f)return;if(!f.type.startsWith('image/')){notify('Please select an image file.');return;}resetPhoto();const current=++run.current;setPhoto(URL.createObjectURL(f));s.setStage('questions');s.setBusy(true);try{const blob=await compressPhoto(f,log);if(run.current!==current)return;scanBlob.current=blob;s.setBusy(false);if(scanToken.trim()||getAccessToken())await analyzeScan();else setAssessmentError('Enter your private AI access token to analyze this crop.');}catch(err){if(run.current===current){s.setBusy(false);setAssessmentError('Could not prepare image. Please retake or choose another.');}}}
+ async function handlePhoto(e:React.ChangeEvent<HTMLInputElement>){const f=e.target.files?.[0];e.target.value='';if(!f)return;if(!f.type.startsWith('image/')){notify('Please select an image file.');return;}resetPhoto();const current=++run.current;setPhoto(URL.createObjectURL(f));s.setStage('questions');s.setBusy(true);try{const blob=await compressPhoto(f,log);if(run.current!==current)return;scanBlob.current=blob;s.setBusy(false);if(scanToken.trim()||getAccessToken())await analyzeScan();else setAssessmentError('Sign in under Market & Plan or enter your private beta token.');}catch(err){if(run.current===current){s.setBusy(false);setAssessmentError('Could not prepare image. Please retake or choose another.');}}}
  function acceptVoice(text:string){
  const aliases:Record<string,string[]>={Rice:['rice','paddy','धान','चावल','వరి','నెల్లు','நெல்','அரிசி'],Wheat:['wheat','गेहूं','गेहूँ','గోధుమ','கோதுமை'],Cotton:['cotton','कपास','పత్తి','பருத்தி'],Sugarcane:['sugarcane','sugar cane','गन्ना','చెరకు','கரும்பு'],Mango:['mango','आम','మామిడి','மாம்பழம்'],Banana:['banana','केला','అరటి','வாழை'],Onion:['onion','प्याज','ఉల్లిపాయ','வெங்காயம்'],Garlic:['garlic','लहसुन','వెల్లుల్లి','பூண்டு'],Chickpea:['chickpea','चना','శనగ','கொண்டைக்கடலை'],Lentil:['lentil','मसूर','పప్పు','பருப்பு']};
  if(useApp.getState().tab!=='scan'||useApp.getState().stage!=='crop')return;const lower=text.toLowerCase();const matched=Object.keys(aliases).find(c=>aliases[c].some(a=>/^[a-z ]+$/.test(a)?new RegExp('\\b'+a+'\\b','i').test(lower):lower.includes(a)));
