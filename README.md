@@ -9,6 +9,23 @@
 
 ---
 
+## Steps to use:
+How to use KisanTriage 🌱
+1. Open the website: KisanTriage.
+2. Register: Go to Market & Plan, create an account, verify your email and log in.
+3. Select language: Choose your preferred language from the sidebar.
+4. Scan your crop: Select a crop, upload a photo, click Analyze Crop and answer the questions to receive AI guidance.
+5. Ask AI: Use the AI Assistant to ask farming-related questions.
+6. Use voice input: Click the microphone and speak in your preferred supported language.
+7. Listen to answers: Click Read Answer or Read Page to hear the narrator.
+8. Check weather: Search your location or enable GPS to view weather forecasts.
+9. Plan your budget: Enter farming expenses, expected yield and selling price to calculate estimated profit.
+10. Explore schemes: Find government agricultural schemes and visit official websites to apply.
+11. Customize: Open Settings to change the theme and accessibility preferences.
+Note: No installation is required. AI crop assessments provide preliminary guidance, not confirmed diagnoses.
+
+---
+
 ## Problem & Solution
 
 Smallholder farmers (~86% of India's operational holdings) often face delayed access to agricultural extension officers while dealing with 19–43% potential yield losses from pests and diseases. Photo-only disease apps can output misleading labels on blurry or low-light field photos.
@@ -118,6 +135,8 @@ As required by hackathon guidelines, here is the complete list of third-party li
 
 ## Team
 
-- **Member 1:** `<Name>` — `<LinkedIn URL>`
-- **Member 2:** `<Name>` — `<LinkedIn URL>`
+- **Member 1:** `Harshvardhan Parekar` — `https://www.linkedin.com/in/harshvardhan-parekar-mit/`
+- **Member 2:** `<Name>` — ``
+- **Member 3:** `<Name>` — ``
+- **Member 4:** `<Name>` — ``
 *(Update with your team members and LinkedIn URLs before submitting Round 1.)*
